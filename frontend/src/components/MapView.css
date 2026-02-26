@@ -1,0 +1,118 @@
+.map-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.map-container.map-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+}
+
+.map-error-message {
+  text-align: center;
+  padding: 40px;
+  background: var(--surface-light);
+  border-radius: 12px;
+  border: 2px solid var(--warning-color);
+  max-width: 500px;
+}
+
+.map-error-message h3 {
+  color: var(--warning-color);
+  margin-bottom: 16px;
+  font-size: 20px;
+}
+
+.map-error-message p {
+  color: var(--text-secondary);
+  margin: 12px 0;
+  line-height: 1.6;
+}
+
+.map-error-message code {
+  display: block;
+  background: var(--surface);
+  padding: 12px;
+  border-radius: 6px;
+  margin: 12px 0;
+  color: var(--primary-light);
+  font-family: 'Courier New', monospace;
+  border: 1px solid var(--border-color);
+}
+
+.map-error-message a {
+  color: var(--primary-light);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.map-error-message a:hover {
+  text-decoration: underline;
+}
+
+.map-overlay {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.map-instructions {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px 16px;
+  box-shadow: 0 4px 12px var(--shadow);
+  backdrop-filter: blur(10px);
+  background: rgba(30, 41, 59, 0.9);
+}
+
+.map-instructions p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.custom-marker {
+  position: relative;
+  cursor: pointer;
+}
+
+.marker-pin {
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--primary-color);
+  transform: rotate(-45deg);
+  border: 3px solid white;
+  box-shadow: 0 2px 8px var(--shadow);
+  animation: pulse 2s infinite;
+}
+
+.marker-pin::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  margin: 8px 0 0 8px;
+  background: white;
+  position: absolute;
+  border-radius: 50%;
+  transform: rotate(45deg);
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(99, 102, 241, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+  }
+}
